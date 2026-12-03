@@ -600,6 +600,9 @@ class TavilyClient {
               include_favicon: args.include_favicon,
               chunks_per_source: 3,
             });
+            if (!isPlainObject(crawlResponse) || !Array.isArray(crawlResponse.results)) {
+              return malformedResponseError("tavily_crawl");
+            }
             return {
               content: [{
                 type: "text",
@@ -618,6 +621,9 @@ class TavilyClient {
               select_domains: Array.isArray(args.select_domains) ? args.select_domains : [],
               allow_external: args.allow_external
             });
+            if (!isPlainObject(mapResponse) || !Array.isArray(mapResponse.results)) {
+              return malformedResponseError("tavily_map");
+            }
             return {
               content: [{
                 type: "text",
@@ -630,6 +636,9 @@ class TavilyClient {
               input: args.input,
               model: args.model
             });
+            if (!isPlainObject(researchResponse)) {
+              return malformedResponseError("tavily_research");
+            }
             return {
               content: [{
                 type: "text",
@@ -651,6 +660,9 @@ class TavilyClient {
               used_citations: args.used_citations,
               urls_scores: args.urls_scores,
             });
+            if (!isPlainObject(feedbackResponse)) {
+              return malformedResponseError("tavily_feedback");
+            }
             return {
               content: [{
                 type: "text",
@@ -663,6 +675,10 @@ class TavilyClient {
               ErrorCode.MethodNotFound,
               `Unknown tool: ${request.params.name}`
             );
+        }
+
+        if (!isPlainObject(response) || !Array.isArray(response.results)) {
+          return malformedResponseError(request.params.name);
         }
 
         return {
@@ -1057,6 +1073,20 @@ function formatKeylessEnvelope(data: any): string {
     }
   }
   return lines.filter(Boolean).join('\n');
+}
+
+function isPlainObject(value: unknown): value is Record<string, any> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function malformedResponseError(toolName: string) {
+  return {
+    content: [{
+      type: "text",
+      text: `Tavily API error: received a malformed response for ${toolName}`
+    }],
+    isError: true,
+  };
 }
 
 function formatCrawlResults(response: TavilyCrawlResponse): string {
