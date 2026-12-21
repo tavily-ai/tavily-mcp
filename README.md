@@ -206,6 +206,8 @@ export DEFAULT_PARAMETERS='{"include_images": true}'
 }
 ```
 
+> **Security note:** For production or shared setups, pin `tavily-mcp` to an explicit version (e.g. `tavily-mcp@<version>`) instead of `@latest`, and avoid committing plaintext `TAVILY_API_KEY` values to version control (prefer the Remote MCP OAuth flow or a secret manager where possible).
+
 ## Identifying the End User (Optional)
 
 You can optionally identify the end user on whose behalf requests are being made by setting the `TAVILY_HUMAN_ID` environment variable. When set, Tavily MCP forwards it as the `X-Human-Id` header on every API call, enabling per-user analytics.
