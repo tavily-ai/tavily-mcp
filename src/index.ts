@@ -256,7 +256,7 @@ class TavilyClient {
         },
         {
           name: "tavily_extract",
-          description: "Extract content from URLs. Returns raw page content in markdown or text format. Use it to read a page in full or to confirm a fact found in search results. Pages that could not be read are listed in failed_results; retry a timeout once, then try another source.",
+          description: "Extract content from URLs. Returns raw page content in markdown or text format. Use it to read a page in full or to confirm a fact found in search results. Office documents (DOC, DOCX, PPT, PPTX, XLS, XLSX) are only read with extract_depth \"advanced\"; the basic depth reports them as failed with \"Failed to fetch url\". Pages that could not be read are listed in failed_results; retry a timeout once, then try another source.",
           inputSchema: {
             type: "object",
             properties: {
@@ -268,7 +268,7 @@ class TavilyClient {
               extract_depth: { 
                 type: "string",
                 enum: ["basic", "advanced"],
-                description: "Use 'advanced' for LinkedIn, protected sites, or tables/embedded content",
+                description: "Use 'advanced' for LinkedIn, protected sites, tables/embedded content, and Office documents (DOC, DOCX, PPT, PPTX, XLS, XLSX), which the basic depth cannot read and reports as \"Failed to fetch url\"",
                 default: "basic"
               },
               include_images: {
