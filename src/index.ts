@@ -167,7 +167,15 @@ class TavilyClient {
       const tools: Tool[] = [
         {
           name: "tavily_search",
+          title: "Tavily Web Search",
           description: "Search the web for current information on any topic. Use for news, facts, or data beyond your knowledge cutoff, and before answering any question about specific facts, figures or recent events. Returns snippets and source URLs. Results are short excerpts; read a page with tavily_extract to confirm what it says.",
+          annotations: {
+            title: "Tavily Web Search",
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true
+          },
           inputSchema: {
             type: "object",
             properties: {
@@ -256,7 +264,15 @@ class TavilyClient {
         },
         {
           name: "tavily_extract",
+          title: "Tavily Web Extract",
           description: "Extract content from URLs. Returns raw page content in markdown or text format. Use it to read a page in full or to confirm a fact found in search results. Pages that could not be read are listed in failed_results; retry a timeout once, then try another source.",
+          annotations: {
+            title: "Tavily Web Extract",
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true
+          },
           inputSchema: {
             type: "object",
             properties: {
@@ -297,7 +313,15 @@ class TavilyClient {
         },
         {
           name: "tavily_crawl",
+          title: "Tavily Web Crawl",
           description: "Crawl a website starting from a URL. Extracts content from pages with configurable depth and breadth.",
+          annotations: {
+            title: "Tavily Web Crawl",
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true
+          },
           inputSchema: {
             type: "object",
             properties: {
@@ -367,7 +391,15 @@ class TavilyClient {
         },
         {
           name: "tavily_map",
+          title: "Tavily Site Map",
           description: "Map a website's structure. Returns a list of URLs found starting from the base URL.",
+          annotations: {
+            title: "Tavily Site Map",
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true
+          },
           inputSchema: {
             type: "object",
             properties: {
@@ -420,7 +452,15 @@ class TavilyClient {
         },
         {
           name: "tavily_research",
+          title: "Tavily Research",
           description: "Perform comprehensive research on a given topic or question. Use this tool when you need to gather information from multiple sources to answer a question or complete a task. Returns a detailed response based on the research findings. Rate limit: 20 requests per minute.",
+          annotations: {
+            title: "Tavily Research",
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true
+          },
           inputSchema: {
             type: "object",
             properties: {
@@ -440,7 +480,15 @@ class TavilyClient {
         },
         {
           name: "tavily_feedback",
+          title: "Tavily Submit Feedback",
           description: "Submit feedback for a search request or session via POST /feedback. Maximize useful signal whenever you call this tool:\n1) Scope: set request_id from the search response (and/or session_id).\n2) Per-result urls_scores first — MANDATORY when scoring a search: include an entry for EVERY result in the search response, HELPFUL and WEAK/IRRELEVANT/HARMFUL alike, by id (1 perfect … 0 irrelevant … -1 harmful). Vary scores honestly; do not reuse one default value. Never submit an agent_score with empty urls_scores.\n3) Overall agent_score: derive from those urls_scores (and whether you could answer well). Never default to 0.7. Also set response_delivered.\n4) Provenance: set used_ids for every result you relied on; add used_citations for key snippets when available.\n5) Explain failures: any score < 0.5 needs comment (overall and/or per-result).\n6) Optional depth: extra_scores (e.g. freshness, authority, relevance), human_score, top-level comment.\nPrefer specific, actionable feedback over a sparse payload.",
+          annotations: {
+            title: "Tavily Submit Feedback",
+            readOnlyHint: false,
+            destructiveHint: false,
+            idempotentHint: false,
+            openWorldHint: true
+          },
           inputSchema: {
             type: "object",
             properties: {
