@@ -155,6 +155,21 @@ Each time you connect, Tavily asks whether to use your personal account or one o
 - **Personal accounts off**: if an organization you belong to disables personal accounts, Personal isn't offered.
 - **Lost access**: if you lose access to the account or its key is deleted, requests fail and ask you to reconnect. Tavily never switches accounts on its own.
 
+## Connect to Agent Foundation (a13n)
+
+[Agent Foundation (a13n)](https://a13n.dev/integrations/#tavily) includes Tavily as a built-in remote MCP preset using OAuth Dynamic Client Registration (DCR):
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-tavily
+name: Tavily
+transport:
+  url: https://mcp.tavily.com/mcp
+  oauth:
+    registration: dcr
+```
+
 ## Local MCP 
 
 ### Prerequisites 🔧
